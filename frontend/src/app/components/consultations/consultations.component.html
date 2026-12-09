@@ -1,0 +1,156 @@
+<div class="card">
+  <h2>Doctor Consultation Form</h2>
+
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+  <form (ngSubmit)="saveConsultation()">
+    <div class="form-grid">
+      <div class="form-group full-width">
+        <label for="consultAppointment">Appointment</label>
+        <select
+          id="consultAppointment"
+          name="selectedAppointmentId"
+          [(ngModel)]="selectedAppointmentId"
+          (ngModelChange)="onAppointmentChange()"
+          required
+        >
+          <option [ngValue]="null">-- Select Appointment --</option>
+          <option *ngFor="let appt of appointments" [ngValue]="appt.id">
+            #{{ appt.id }} | {{ appt.patient.name }} | {{ appt.doctor }} |
+            {{ appt.appointmentTime | date: 'short' }}
+          </option>
+        </select>
+      </div>
+
+      <div *ngIf="selectedAppointment" class="form-group full-width">
+        <div
+          style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; font-size: 0.9rem;"
+        >
+          <strong>Patient:</strong> {{ selectedAppointment.patient.name }}
+          ({{ selectedAppointment.patient.gender }}, {{ selectedAppointment.patient.age }} yrs,
+          {{ selectedAppointment.patient.phone }})
+          &nbsp;|&nbsp;
+          <strong>Doctor:</strong> {{ selectedAppointment.doctor }}
+          &nbsp;|&nbsp;
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bloodPressure">Blood Pressure (Vital 1)</label>
+        <input
+          id="bloodPressure"
+          name="bloodPressure"
+          type="text"
+          [(ngModel)]="bloodPressure"
+          placeholder="e.g. 120/80 mmHg"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="temperature">Temperature (Vital 2)</label>
+        <input
+          id="temperature"
+          name="temperature"
+          type="text"
+          [(ngModel)]="temperature"
+          placeholder="e.g. 98.6 F"
+          required
+        />
+      </div>
+
+      <div class="form-group full-width">
+        <label for="notes">Short Consultation Notes</label>
+        <textarea
+          id="notes"
+          name="notes"
+          rows="3"
+          [(ngModel)]="notes"
+          placeholder="Symptoms, observations, prescription or advice..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group full-width">
+        <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input
+            type="checkbox"
+            name="completed"
+            [(ngModel)]="completed"
+            style="width: auto;"
+          />
+          Mark consultation complete
+        </label>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn btn-primary" type="submit" [disabled]="saving">
+        {{ saving ? 'Saving...' : 'Save Consultation' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Completed Consultations for Patient</h2>
+
+  <div class="form-group" style="max-width: 380px; margin-bottom: 16px;">
+    <label for="historyPatient">Select Patient</label>
+    <select
+      id="historyPatient"
+      name="historyPatientId"
+      [(ngModel)]="historyPatientId"
+      (ngModelChange)="loadCompletedConsultations()"
+    >
+      <option [ngValue]="null">-- Select Patient --</option>
+      <option *ngFor="let p of patients" [ngValue]="p.id">
+        {{ p.name }} ({{ p.phone }})
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="!historyPatientId" class="empty-state">
+    Select a patient to view completed consultations.
+  </div>
+
+  <div *ngIf="historyPatientId && loadingHistory" class="empty-state">
+    Loading completed consultations...
+  </div>
+
+  <div
+    *ngIf="historyPatientId && !loadingHistory && completedConsultations.length === 0"
+    class="empty-state"
+  >
+    No completed consultations found for this patient.
+  </div>
+
+  <div
+    class="table-wrapper"
+    *ngIf="historyPatientId && !loadingHistory && completedConsultations.length > 0"
+  >
+    <table>
+      <thead>
+        <tr>
+          <th>Appointment Time</th>
+          <th>Doctor</th>
+          <th>Blood Pressure</th>
+          <th>Temperature</th>
+          <th>Short Notes</th>
+          <th>Completed At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of completedConsultations">
+          <td>{{ c.appointment.appointmentTime | date: 'medium' }}</td>
+          <td>{{ c.appointment.doctor }}</td>
+          <td>{{ c.bloodPressure }}</td>
+          <td>{{ c.pulse }}</td>
+          <td>{{ c.notes }}</td>
+          <td>{{ c.completedAt | date: 'medium' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

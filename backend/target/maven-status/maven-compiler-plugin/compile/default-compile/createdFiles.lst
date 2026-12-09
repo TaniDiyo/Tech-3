@@ -1,0 +1,14 @@
+com\opd\model\Consultation.class
+com\opd\dto\ConsultationRequest.class
+com\opd\repository\PatientRepository.class
+com\opd\config\CorsConfig.class
+com\opd\exception\GlobalExceptionHandler.class
+com\opd\repository\AppointmentRepository.class
+com\opd\controller\ConsultationController.class
+com\opd\controller\AppointmentController.class
+com\opd\repository\ConsultationRepository.class
+com\opd\model\Patient.class
+com\opd\dto\AppointmentRequest.class
+com\opd\OpdApplication.class
+com\opd\controller\PatientController.class
+com\opd\model\Appointment.class

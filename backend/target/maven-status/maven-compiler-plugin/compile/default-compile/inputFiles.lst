@@ -1,0 +1,14 @@
+E:\Tech 3\backend\src\main\java\com\opd\repository\AppointmentRepository.java
+E:\Tech 3\backend\src\main\java\com\opd\controller\PatientController.java
+E:\Tech 3\backend\src\main\java\com\opd\config\CorsConfig.java
+E:\Tech 3\backend\src\main\java\com\opd\model\Consultation.java
+E:\Tech 3\backend\src\main\java\com\opd\controller\AppointmentController.java
+E:\Tech 3\backend\src\main\java\com\opd\controller\ConsultationController.java
+E:\Tech 3\backend\src\main\java\com\opd\exception\GlobalExceptionHandler.java
+E:\Tech 3\backend\src\main\java\com\opd\dto\AppointmentRequest.java
+E:\Tech 3\backend\src\main\java\com\opd\repository\ConsultationRepository.java
+E:\Tech 3\backend\src\main\java\com\opd\OpdApplication.java
+E:\Tech 3\backend\src\main\java\com\opd\model\Appointment.java
+E:\Tech 3\backend\src\main\java\com\opd\dto\ConsultationRequest.java
+E:\Tech 3\backend\src\main\java\com\opd\model\Patient.java
+E:\Tech 3\backend\src\main\java\com\opd\repository\PatientRepository.java

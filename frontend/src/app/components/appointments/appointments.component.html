@@ -1,0 +1,121 @@
+<div class="card">
+  <h2>Book Appointment</h2>
+
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+  <form (ngSubmit)="bookAppointment()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="apptPatient">Patient</label>
+        <select
+          id="apptPatient"
+          name="selectedPatientId"
+          [(ngModel)]="selectedPatientId"
+          required
+        >
+          <option [ngValue]="null">-- Select Patient --</option>
+          <option *ngFor="let p of patients" [ngValue]="p.id">
+            {{ p.name }} ({{ p.phone }})
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="doctorName">Doctor Name</label>
+        <input
+          id="doctorName"
+          name="doctorName"
+          type="text"
+          [(ngModel)]="doctorName"
+          placeholder="e.g. Dr. Mehta"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="appointmentTime">Date &amp; Time</label>
+        <input
+          id="appointmentTime"
+          name="appointmentTime"
+          type="datetime-local"
+          [(ngModel)]="appointmentTime"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn btn-primary" type="submit" [disabled]="saving">
+        {{ saving ? 'Booking...' : 'Book Appointment' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="actions-row" style="justify-content: space-between; margin-top: 0; margin-bottom: 14px;">
+    <h2 style="margin: 0;">{{ showAll ? 'All Appointments' : "Today's Appointments" }}</h2>
+    <div class="actions-row" style="margin-top: 0;">
+      <button
+        type="button"
+        class="btn btn-sm"
+        [ngClass]="!showAll ? 'btn-primary' : 'btn-secondary'"
+        (click)="toggleView(false)"
+      >
+        Today
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm"
+        [ngClass]="showAll ? 'btn-primary' : 'btn-secondary'"
+        (click)="toggleView(true)"
+      >
+        All
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="empty-state">Loading appointments...</div>
+
+  <div *ngIf="!loading && appointments.length === 0" class="empty-state">
+    No {{ showAll ? '' : "today's " }}appointments found.
+  </div>
+
+  <div class="table-wrapper" *ngIf="!loading && appointments.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date &amp; Time</th>
+          <th>Patient</th>
+          <th>Phone</th>
+          <th>Doctor</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appt of appointments">
+          <td>#{{ appt.id }}</td>
+          <td>{{ appt.appointmentTime | date: 'medium' }}</td>
+          <td>{{ appt.patient.name }}</td>
+          <td>{{ appt.patient.phone }}</td>
+          <td>{{ appt.doctor }}</td>
+          <td>
+            <span class="badge badge-booked">Booked</span>
+          </td>
+          <td>
+            <a
+              class="btn btn-primary btn-sm"
+              [routerLink]="['/consultations']"
+              [queryParams]="{ appointmentId: appt.id }"
+            >
+              Consult
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
